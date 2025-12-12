@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDoPro - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fas fa-check-double me-2"></i>ToDoPro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tasks.html">
+                            <i class="fas fa-tasks"></i> Tasks
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="categories.html">
+                            <i class="fas fa-folder"></i> Categories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="analytics.html">
+                            <i class="fas fa-chart-bar"></i> Analytics
+                        </a>
+                    </li>
+                    <!-- Notification Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle notification-badge" href="#" id="notificationDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge bg-danger d-none bounce" id="notificationBadge">0</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" id="notificationDropdownMenu">
+                            <li><a class="dropdown-item text-center text-muted" href="#">Loading notifications...</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> Profile
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="profile.html">My Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Jumbotron -->
+    <div class="jumbotron bg-gradient-primary text-white py-5">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">Welcome to ToDoPro</h1>
+            <p class="lead">Your ultimate task management solution with smart notifications</p>
+            <a href="tasks.html" class="btn btn-light btn-lg mt-3">
+                <i class="fas fa-plus-circle"></i> Get Started
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Task Reminders Alert -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div id="dashboardReminders">
+                    <!-- Reminders will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-5">
+            <div class="col-md-3 mb-4">
+                <div class="card stat-card bg-primary text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-tasks fa-3x mb-3"></i>
+                        <h3 id="totalTasks">0</h3>
+                        <p class="card-text">Total Tasks</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card stat-card bg-warning text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-spinner fa-3x mb-3"></i>
+                        <h3 id="inProgressTasks">0</h3>
+                        <p class="card-text">In Progress</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card stat-card bg-success text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-check-circle fa-3x mb-3"></i>
+                        <h3 id="completedTasks">0</h3>
+                        <p class="card-text">Completed</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card stat-card bg-info text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-folder fa-3x mb-3"></i>
+                        <h3 id="totalCategories">0</h3>
+                        <p class="card-text">Categories</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Urgent Tasks Summary -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-warning text-dark">
+                        <h4 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Urgent Tasks Overview</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-6 mb-3">
+                                <div class="card summary-card bg-danger text-white">
+                                    <div class="card-body">
+                                        <i class="fas fa-exclamation-circle fa-2x mb-2"></i>
+                                        <h4 id="overdueTasksCount">0</h4>
+                                        <p class="mb-0">Overdue Tasks</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="card summary-card bg-warning text-dark">
+                                    <div class="card-body">
+                                        <i class="fas fa-clock fa-2x mb-2"></i>
+                                        <h4 id="dueSoonTasksCount">0</h4>
+                                        <p class="mb-0">Due Soon</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-3">
+                            <a href="tasks.html" class="btn btn-outline-primary">
+                                <i class="fas fa-arrow-right me-2"></i>View All Tasks
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h3 class="text-center mb-4">Quick Actions</h3>
+                <div class="d-flex justify-content-center flex-wrap gap-3">
+                    <a href="tasks.html" class="btn btn-success btn-lg">
+                        <i class="fas fa-plus-circle"></i> Add New Task
+                    </a>
+                    <a href="tasks.html?filter=overdue" class="btn btn-danger btn-lg">
+                        <i class="fas fa-exclamation-triangle"></i> View Overdue
+                    </a>
+                    <a href="categories.html" class="btn btn-info btn-lg">
+                        <i class="fas fa-folder-plus"></i> Manage Categories
+                    </a>
+                    <a href="analytics.html" class="btn btn-warning btn-lg">
+                        <i class="fas fa-chart-pie"></i> View Analytics
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-secondary text-white">
+                        <h4 class="mb-0"><i class="fas fa-history me-2"></i>Recent Activity</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentActivity">
+                            <div class="text-center text-muted">
+                                <i class="fas fa-sync-alt fa-spin fa-2x mb-3"></i>
+                                <p>Loading recent activity...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Highlights -->
+        <div class="row">
+            <div class="col-12">
+                <div id="featureCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#featureCarousel" data-bs-slide-to="0" class="active"></button>
+                        <button type="button" data-bs-target="#featureCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#featureCarousel" data-bs-slide-to="2"></button>
+                        <button type="button" data-bs-target="#featureCarousel" data-bs-slide-to="3"></button>
+                    </div>
+                    <div class="carousel-inner rounded">
+                        <div class="carousel-item active">
+                            <div class="carousel-content bg-light p-5 text-center">
+                                <i class="fas fa-tasks fa-4x text-primary mb-3"></i>
+                                <h3>Smart Task Management</h3>
+                                <p>Organize your tasks with categories, priorities, and due dates.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="carousel-content bg-light p-5 text-center">
+                                <i class="fas fa-bell fa-4x text-warning mb-3"></i>
+                                <h3>Smart Notifications</h3>
+                                <p>Get automatic reminders for overdue tasks and upcoming deadlines.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="carousel-content bg-light p-5 text-center">
+                                <i class="fas fa-chart-pie fa-4x text-success mb-3"></i>
+                                <h3>Advanced Analytics</h3>
+                                <p>Track your productivity with detailed charts and reports.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="carousel-content bg-light p-5 text-center">
+                                <i class="fas fa-mobile-alt fa-4x text-info mb-3"></i>
+                                <h3>Responsive Design</h3>
+                                <p>Access your tasks from any device, anywhere.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#featureCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#featureCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 ToDoPro - Smart Task Management with Real-time Notifications</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
